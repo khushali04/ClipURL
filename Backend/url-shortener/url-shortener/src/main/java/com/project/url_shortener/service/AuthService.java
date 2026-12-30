@@ -68,7 +68,7 @@ public class AuthService {
             %s
     
             """.formatted(userDao.getFirstName(), "http://localhost:4200/login");
-            emailService.sendEmail(userDao.getEmail(), subject, body);
+            emailService.sendNotification(userDao.getEmail(), subject, body);
             return ResponseEntity.ok(Map.of("message", "User created successfully"));
         }
     }
@@ -139,7 +139,7 @@ public class AuthService {
 
         """.formatted(userDetailsModel.getFirstName(), "http://localhost:4200/login");
 
-        emailService.sendEmail(userDetailsModel.getEmail(), subject, body);
+        emailService.sendNotification(userDetailsModel.getEmail(), subject, body);
 
     }
 }
