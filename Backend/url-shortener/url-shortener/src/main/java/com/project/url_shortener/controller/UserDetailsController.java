@@ -3,9 +3,9 @@ package com.project.url_shortener.controller;
 import com.project.url_shortener.dao.ForgotPasswordDao;
 import com.project.url_shortener.dao.ResetPasswordDao;
 import com.project.url_shortener.dao.UserDao;
-import com.project.url_shortener.dao.loginDao;
+import com.project.url_shortener.dao.LoginDao;
 import com.project.url_shortener.service.AuthService;
-import com.project.url_shortener.service.UserDetailsService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,7 +23,7 @@ public class UserDetailsController {
     private AuthService authService;
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody loginDao loginDao) {
+    public ResponseEntity<?> login(@Valid  @RequestBody LoginDao loginDao) {
 //        System.out.println(loginDao);
         String token = authService.login(loginDao.getEmail(),loginDao.getPassword());
 
@@ -31,17 +31,17 @@ public class UserDetailsController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody UserDao userDao){
+    public ResponseEntity<?> register(@Valid @RequestBody UserDao userDao){
         return authService.register(userDao);
     }
 
     @PostMapping("/forgot-password")
-    public ResponseEntity<?> forgotPassword(@RequestBody ForgotPasswordDao forgotPasswordDao){
+    public ResponseEntity<?> forgotPassword(@Valid @RequestBody ForgotPasswordDao forgotPasswordDao){
         return authService.forgotPassword(forgotPasswordDao);
     }
 
     @PostMapping("/reset-password")
-    public ResponseEntity<?> resetPassword(@RequestBody ResetPasswordDao resetPasswordDao){
+    public ResponseEntity<?> resetPassword(@Valid @RequestBody ResetPasswordDao resetPasswordDao){
         authService.resetPassword(resetPasswordDao);
         return ResponseEntity.ok(Map.of("message", "Password reset successfully"));
     }

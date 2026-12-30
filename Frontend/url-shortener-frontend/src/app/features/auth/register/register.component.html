@@ -82,6 +82,11 @@
             ) {
             <small class="error">Password is required</small>
             }
+        @if (
+              registerForm.get('password')?.touched && 
+              registerForm.get('password')?.hasError('minlength')) {
+              <small class="error">Password must be at least 6 characters</small>
+            }
       </div>
 
       <div class="form-group">

@@ -70,10 +70,8 @@ export class RegisterComponent {
           this.router.navigate(['/login']);
         }, 2000);
       },
-      error: (err) => {
-        console.log(err);
-        
-        this.errorMessage = err.error;
+      error: (err) => {        
+        this.errorMessage = err.error?.message || err.error;
       }
     })
   }

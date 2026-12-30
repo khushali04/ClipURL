@@ -4,6 +4,7 @@ import com.project.url_shortener.dao.LinkDao;
 import com.project.url_shortener.model.LinkDetailsModel;
 import com.project.url_shortener.model.UserDetailsModel;
 import com.project.url_shortener.service.LinkDetailsService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +24,7 @@ public class LinkDetailsController {
     }
 
     @PostMapping("/save")
-    public LinkDao saveLinkDetails(@RequestBody LinkDao linkDao) {
+    public LinkDao saveLinkDetails(@Valid @RequestBody LinkDao linkDao) {
         return linkDetailsService.saveLinkDetails(linkDao);
     }
 

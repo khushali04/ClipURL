@@ -2,8 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UrlService } from '../../core/services/url.service';
-import { routes } from '../../app.routes';
-import { Router } from '@angular/router';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 import { ToastrService } from 'ngx-toastr';
 import { LoadingService } from '../../shared/services/loading.service';
@@ -31,7 +29,7 @@ export class DashboardComponent {
   baseUrl: string = 'http://localhost/4200/'
 
   form = this.fb.group({
-      ogLink: ['', [Validators.required, Validators.minLength(20)]],
+      ogLink: ['', [Validators.required, Validators.pattern(/^https?:\/\/\S+$/i)]],
       alias: ['', ]
   });
     
@@ -55,8 +53,8 @@ export class DashboardComponent {
         this.toastr.success('Short URL created successfully !!')
         this.resetForm()
       },
-      error: () => {
-        this.toastr.error('Something went wrong !')
+      error: (err) => {
+        this.toastr.error(err.error?.message || 'Something went wrong !')
       }
     });
   }
@@ -75,8 +73,8 @@ export class DashboardComponent {
       next: (res: any) => {
         this.urls = res
       },
-      error: () => {
-        this.toastr.error('Something went wrong !')
+      error: (err) => {
+        this.toastr.error(err.error?.message || 'Something went wrong !')
       }
     });
   }
@@ -104,7 +102,7 @@ export class DashboardComponent {
         this.loadUrls();
       }, 
       error: (err: any) => {
-        this.toastr.error(err)
+        this.toastr.error(err.error?.message || 'Something went wrong !')
       }
     });
   }
@@ -128,7 +126,7 @@ export class DashboardComponent {
         this.loadUrls()
       },
       error: (err:any) => {
-        this.toastr.error(err)
+        this.toastr.error(err.error?.message || 'Something went wrong !')
       }
     })
   }

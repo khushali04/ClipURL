@@ -18,7 +18,13 @@
             form.get('ogLink')?.touched &&
             form.get('ogLink')?.hasError('required')
             ) {
-            <small class="error">Long URL is required</small>
+              <small class="error">Long URL is required</small>
+            }
+        @if (
+            form.get('ogLink')?.touched && 
+            form.get('ogLink')?.hasError('pattern')
+            ) {
+              <small class="error">Enter a URL starting with http:// or https://</small>
             }
       </div>
 
