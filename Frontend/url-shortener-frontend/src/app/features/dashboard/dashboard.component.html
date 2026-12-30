@@ -1,0 +1,123 @@
+<app-navbar></app-navbar>
+
+<div class="dashboard-container">
+
+  <!-- CREATE -->
+  <div class="section-card">
+    <div class="heading">Create New Short URL</div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Long URL</label>
+        <input
+          type="text"
+          placeholder="https://example.com/your-very-long-url"
+          formControlName="ogLink"
+        />
+        @if (
+            form.get('ogLink')?.touched &&
+            form.get('ogLink')?.hasError('required')
+            ) {
+            <small class="error">Long URL is required</small>
+            }
+      </div>
+
+      <div class="form-group">
+        <label>Custom alias (optional)</label>
+        <input
+          type="text"
+          placeholder="my-custom-link"
+          formControlName="alias"
+        />
+      </div>
+
+      <button type="submit" class="custom-button" [disabled]="form.invalid">
+        <span class="button-content">Create short URL <mat-icon>east</mat-icon></span>
+      </button>
+    
+    </form>
+    <!-- RESULT -->
+    <div *ngIf="savedUrl" class="result">
+      <div class="success-message">
+        <mat-icon style="color: green; font-size: 15px;">check_circle</mat-icon>
+        <label>Short URL created successfully !!</label>
+      </div>
+      <div class="success-message">
+        <label>YOUR SHORT LINK</label>
+      </div>
+      <div class="success-message">
+        <a [href]="savedUrl.shortUrl" target="_blank">
+          {{ savedUrl.shortUrl }}
+        </a>
+        <button class="copy-btn" (click)="copyToClipboard(savedUrl.shortUrl)">
+          <span class="button-content">
+            <mat-icon>content_copy</mat-icon>
+            Copy
+          </span>
+        </button> 
+      </div>
+      <div class="success-message">
+        <a class="success-message" [href]="savedUrl.shortUrl"
+          target="_blank"
+          rel="noopener noreferrer">
+          <mat-icon>open_in_new</mat-icon>
+          Open short link
+        </a>
+      </div>
+      
+      
+    </div>
+  </div>
+
+  <!-- LIST -->
+
+  <div class="section-card">
+    <label style="font-size: larger;">My URLS</label>
+    <!-- <h3>Your Links</h3> -->
+
+    <div *ngIf="urls.length < 1">
+      <div class="info-card">
+          <div class="empty-icon"><mat-icon>link</mat-icon></div>
+          <div style="font-size: 30px; font-weight: bold;">No links yet</div>
+          <div style="color: #6B7280;">You haven't created any short URLs yet. Create your first short link and it will appear here.</div>
+      </div>
+    </div>
+
+    <div style="margin: 10px;" *ngIf="urls.length > 0">
+      <div *ngFor="let url of urls" class="row url-card">
+
+        <div class="url-info">
+          <div style="overflow-wrap: break-word;">
+            <div style="display: flex; align-items: center;">
+              <div>{{url.alias}}</div> :: <a [href]="url.shortUrl" target="_blank" rel="noopener noreferrer">{{url.shortUrl}}</a>
+              <button class="copy-icon-btn" (click)="copyToClipboard(url.shortUrl)">
+                  <mat-icon style="font-size: 15px;">content_copy</mat-icon>
+              </button> 
+            </div>
+            <div class="long-cont">{{url.ogLink}}</div>
+          </div>
+        </div>
+
+        <div class="actions">
+
+          <label [class.inactive]="!url.isActive"  [class.active]="url.isActive">
+            {{ url.isActive ? 'Active' : 'Inactive' }}
+          </label>
+
+          <mat-slide-toggle
+            [checked]="url.isActive"
+            (change)="toggleStatus(url)"
+            color="primary">
+          </mat-slide-toggle>
+
+
+          <button (click)="deleteUrl(url)" class="danger delete-btn" mat-icon-button>
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

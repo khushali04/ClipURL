@@ -1,0 +1,30 @@
+.navbar {
+  height: 60px;
+  background: #2563EB;
+  color: #FDFDF6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 400;
+  font-family: math;
+}
+
+.logout-btn {
+  background: #FDFDF6;
+  color: #2563EB;
+  font-family: math;
+  border: none;
+  border-radius: 4px;
+
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  opacity: 0.9;
+}
