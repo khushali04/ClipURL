@@ -1,0 +1,30 @@
+.not-found {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #f4f6fc;
+}
+.card {
+  max-width: 420px;
+  width: 100%;
+  padding: 40px 32px;
+  text-align: center;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.icon { font-size: 48px; }
+h1 { margin: 16px 0 8px; font-size: 24px; color: #1f2937; }
+p { margin: 0 0 24px; color: #6b7280; }
+a {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: #3760e8;
+  color: #fff;
+  text-decoration: none;
+}
+a:hover { background: #2a4cc4; }

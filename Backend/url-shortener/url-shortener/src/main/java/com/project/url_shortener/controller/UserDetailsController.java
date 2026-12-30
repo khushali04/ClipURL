@@ -24,7 +24,6 @@ public class UserDetailsController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid  @RequestBody LoginDao loginDao) {
-//        System.out.println(loginDao);
         String token = authService.login(loginDao.getEmail(),loginDao.getPassword());
 
         return ResponseEntity.ok(Map.of("token", token));

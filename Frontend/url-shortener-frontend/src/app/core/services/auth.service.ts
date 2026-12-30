@@ -3,13 +3,14 @@ import { Injectable } from '@angular/core';
 import { LoginRequest } from '../models/login';
 import { jwtDecode } from 'jwt-decode';
 import { RegisterRequest } from '../models/register';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
-  private baseUrl = "http://localhost:8080/auth";
+  private baseUrl = `${environment.apiUrl}/auth`;
 
   constructor(private http: HttpClient) { }
 

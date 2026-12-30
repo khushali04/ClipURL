@@ -21,6 +21,7 @@ export class LoginComponent {
   private loadingService = inject(LoadingService)
 
   errorMessage = ''
+  hasError = false;
 
   loginForm = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -53,13 +54,13 @@ export class LoginComponent {
       )
     .subscribe({
       next: (res:any) => {
-        // console.log('Login success:', res);
-        
+        this.hasError = false        
         localStorage.setItem('token', res.token);
 
         this.router.navigate(['/dashboard']);
       },
       error: () => {
+        this.hasError = true
         this.errorMessage = 'Invalid username or password'
       }
     });

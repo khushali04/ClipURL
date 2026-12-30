@@ -59,6 +59,8 @@ psql -U postgres -d url-shortener -f Database/schema.sql
 | `MAIL_USERNAME` | Yes | Gmail address that sends the emails |
 | `MAIL_PASSWORD` | Yes | Gmail app password |
 | `JWT_SECRET` | Yes | Random string of at least 32 characters |
+| `FRONTEND_URL` | No | Defaults to `http://localhost:4200` |
+| `BASE_URL` | No | Public address used in short links, defaults to `http://localhost:8080` |
 
 Windows PowerShell:
 

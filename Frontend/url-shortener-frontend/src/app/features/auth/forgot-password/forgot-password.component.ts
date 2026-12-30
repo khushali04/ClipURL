@@ -21,6 +21,7 @@ export class ForgotPasswordComponent {
   message = ''
   errorMessage = ''
   isButtonDisabled = false;
+  hasError = false;
 
   form = this.fb.group({
     email: ['', [Validators.required, Validators.email]]
@@ -39,11 +40,13 @@ export class ForgotPasswordComponent {
     )
     .subscribe({
       next: () => {
+        this.hasError = false
         this.message =
           'Reset link has been sent.';
         this.isButtonDisabled = true;
       },
       error: (err) => {
+        this.hasError = true
         if(err.error.message) this.errorMessage = err.error.message;
         else {
           this.errorMessage =

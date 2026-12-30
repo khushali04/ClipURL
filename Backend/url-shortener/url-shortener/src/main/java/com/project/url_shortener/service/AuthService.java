@@ -11,6 +11,7 @@ import com.project.url_shortener.util.JwtUtil;
 import jakarta.transaction.Transactional;
 import org.apache.catalina.User;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -34,6 +35,9 @@ public class AuthService {
 
     @Autowired
     private EmailService emailService;
+
+    @Value("${app.frontend-url}")
+    private String frontendUrl;
 
     public String login(String email, String password) {
 
@@ -67,7 +71,7 @@ public class AuthService {
             Account has been created successfully. Click here to login
             %s
     
-            """.formatted(userDao.getFirstName(), "http://localhost:4200/login");
+            """.formatted(userDao.getFirstName(), frontendUrl+"/login");
             emailService.sendNotification(userDao.getEmail(), subject, body);
             return ResponseEntity.ok(Map.of("message", "User created successfully"));
         }
@@ -88,14 +92,9 @@ public class AuthService {
 
         userDetailsRepository.save(userDetailsModel);
 
-//        // For demo: print instead of email
-//        System.out.println(
-//                "Reset link: http://localhost:4200/reset-password?token=" + token
-//        );
-
         //send email with link
         String subject = "ClipURL - Reset Password";
-        String resetLink = "http://localhost:4200/reset-password?token=" + token;
+        String resetLink = frontendUrl+"/reset-password?token=" + token;
         String body = """
         Hi %s,
 
@@ -137,7 +136,7 @@ public class AuthService {
         We have successfully updated your password. Click here to login
         %s
 
-        """.formatted(userDetailsModel.getFirstName(), "http://localhost:4200/login");
+        """.formatted(userDetailsModel.getFirstName(), frontendUrl+"/login");
 
         emailService.sendNotification(userDetailsModel.getEmail(), subject, body);
 

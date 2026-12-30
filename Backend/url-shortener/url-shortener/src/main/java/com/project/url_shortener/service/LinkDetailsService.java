@@ -6,23 +6,23 @@ import com.project.url_shortener.mapper.LinkDetailsMapper;
 import com.project.url_shortener.model.LinkDetailsModel;
 import com.project.url_shortener.model.UserDetailsModel;
 import com.project.url_shortener.repository.LinkDetailsRepository;
-import com.project.url_shortener.repository.UserDetailsRepository;
 import com.project.url_shortener.util.SecurityUtils;
 import jakarta.transaction.Transactional;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Optional;
 
 @Transactional
 @Service
 public class LinkDetailsService {
 
-    private final String baseUrl = "http://localhost:8080/";
+    @Value("${app.base-url}")
+    private String baseUrl;
 
     @Autowired
     private LinkDetailsRepository linkDetailsRepository;
@@ -40,7 +40,7 @@ public class LinkDetailsService {
             List<LinkDao> linkDaos = new ArrayList<>();
             for (LinkDetailsModel linkDetailsModel : linkDetailsModels) {
                 LinkDao linkDao = LinkDetailsMapper.entityToDao(linkDetailsModel);
-                linkDao.setShortUrl(baseUrl + linkDao.getShortCode());
+                linkDao.setShortUrl(baseUrl + "/" +linkDao.getShortCode());
                 linkDaos.add(linkDao);
             }
             return linkDaos;
@@ -56,12 +56,11 @@ public class LinkDetailsService {
         linkDetailsModel.setUpdatedOn(new Date());
         linkDetailsModel.setClickCount(0);
         linkDetailsModel.setIsActive(true);
-        //Generate short code
         String randomCode = RandomStringUtils.randomAlphanumeric(8);
         linkDetailsModel.setShortCode(randomCode);
         LinkDetailsModel savedLinkDetailsModel = linkDetailsRepository.save(linkDetailsModel);
         LinkDao savedLinkDao = LinkDetailsMapper.entityToDao(savedLinkDetailsModel);
-        savedLinkDao.setShortUrl(baseUrl + savedLinkDao.getShortCode());
+        savedLinkDao.setShortUrl(baseUrl + "/" + savedLinkDao.getShortCode());
         return savedLinkDao;
     }
 

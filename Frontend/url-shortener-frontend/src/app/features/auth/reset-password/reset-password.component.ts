@@ -28,6 +28,7 @@ export class ResetPasswordComponent {
 
   message = '';
   errorMessage = '';
+  hasError = false;
 
   token = '';
 
@@ -46,9 +47,11 @@ export class ResetPasswordComponent {
     const { newPassword, confirmPassword } = this.form.value;
 
     if (newPassword !== confirmPassword) {
+      this.hasError = true
       this.errorMessage = 'Passwords do not match';
       return;
     }
+    this.hasError = false
 
     this.loadingService.show();
     this.authService.resetPassword({
@@ -60,12 +63,14 @@ export class ResetPasswordComponent {
       )
     .subscribe({
       next: () => {
+        this.hasError = false
         this.toastr.success('Password updated successfully. Redirecting you to login page.')
         setTimeout(() => {
           this.router.navigate(['/login']);
         }, 2000);
       },
       error: () => {
+        this.hasError = true
         this.errorMessage = 'Invalid or expired token';
       }
     });

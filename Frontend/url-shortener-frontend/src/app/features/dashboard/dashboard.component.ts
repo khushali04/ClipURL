@@ -26,7 +26,6 @@ export class DashboardComponent {
 
   savedUrl: any = '';
   urls: any[] = [];
-  baseUrl: string = 'http://localhost/4200/'
 
   form = this.fb.group({
       ogLink: ['', [Validators.required, Validators.pattern(/^https?:\/\/\S+$/i)]],

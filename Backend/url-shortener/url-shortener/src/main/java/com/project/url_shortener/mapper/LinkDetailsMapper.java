@@ -13,7 +13,6 @@ public abstract class LinkDetailsMapper {
         linkDao.setClickCount(linkDetailsModel.getClickCount());
         linkDao.setShortCode(linkDetailsModel.getShortCode());
         linkDao.setAlias(linkDetailsModel.getAlias());
-//        linkDao.setUserId(linkDetailsModel.getUser().getId());
         linkDao.setIsActive(linkDetailsModel.getIsActive());
         return linkDao;
     }
@@ -26,7 +25,6 @@ public abstract class LinkDetailsMapper {
         linkDetailsModel.setClickCount(linkDao.getClickCount());
         linkDetailsModel.setShortCode(linkDao.getShortCode());
         linkDetailsModel.setAlias(linkDao.getAlias());
-//        linkDetailsModel.setUser(linkDao.ge());
         linkDetailsModel.setIsActive(linkDao.getIsActive());
         return linkDetailsModel;
     }

@@ -28,6 +28,7 @@ export class RegisterComponent {
 
   errorMessage = '';
   successMessage = '';
+  hasError = false;
 
   registerForm = this.fb.group({
     firstName: ['', Validators.required],
@@ -49,10 +50,12 @@ export class RegisterComponent {
     } = this.registerForm.getRawValue();
 
     if(password != confirmPassword) {
+      this.hasError = true
       this.errorMessage = 'Passwords do not match';
       return;
     }
 
+    this.hasError = false
     this.loadingService.show();
     this.authService.register({
       firstName: firstName!,
@@ -65,12 +68,14 @@ export class RegisterComponent {
           )
     .subscribe({
       next: () => {
+        this.hasError=false
         this.toastr.success('Account created successfully. Redirecting you to login page.')
         setTimeout(() => {
           this.router.navigate(['/login']);
         }, 2000);
       },
-      error: (err) => {        
+      error: (err) => {
+        this.hasError = true
         this.errorMessage = err.error?.message || err.error;
       }
     })
