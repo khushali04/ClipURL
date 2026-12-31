@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UrlService } from '../../core/services/url.service';
@@ -12,7 +12,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
     selector: 'app-dashboard',
-    imports: [CommonModule, ReactiveFormsModule, NavbarComponent, MatIconModule, MatSlideToggleModule],
+    imports: [ReactiveFormsModule, NavbarComponent, MatIconModule, MatSlideToggleModule],
     templateUrl: './dashboard.component.html',
     styleUrl: './dashboard.component.css'
 })
