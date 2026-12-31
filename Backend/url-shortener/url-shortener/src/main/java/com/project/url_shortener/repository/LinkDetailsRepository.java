@@ -10,7 +10,7 @@ public interface LinkDetailsRepository extends JpaRepository<LinkDetailsModel, I
 
     LinkDetailsModel findByShortCode(String shortCode);
 
-    List<LinkDetailsModel> findAllByUserEmail(String currentUserEmail);
+    List<LinkDetailsModel> findAllByUserEmailOrderByCreatedOnDesc(String currentUserEmail);
 
     LinkDetailsModel findByIdAndUserEmail(Integer id, String currentUserEmail);
 

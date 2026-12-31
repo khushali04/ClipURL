@@ -32,7 +32,7 @@ public class LinkDetailsService {
 
     public List<LinkDao> getLinkDetailsByUser() {
 
-        List<LinkDetailsModel> linkDetailsModels = linkDetailsRepository.findAllByUserEmail(SecurityUtils.getCurrentUserEmail());
+        List<LinkDetailsModel> linkDetailsModels = linkDetailsRepository.findAllByUserEmailOrderByCreatedOnDesc(SecurityUtils.getCurrentUserEmail());
         if(linkDetailsModels.isEmpty()){
             return List.of();
         }
