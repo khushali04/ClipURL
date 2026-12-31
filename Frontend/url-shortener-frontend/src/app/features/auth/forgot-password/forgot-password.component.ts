@@ -5,12 +5,12 @@ import { LoadingService } from '../../../shared/services/loading.service';
 import { finalize } from 'rxjs';
 
 @Component({
-  selector: 'app-forgot-password',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule  ],
-  templateUrl: './forgot-password.component.html',
-  styleUrl: './forgot-password.component.css'
+    selector: 'app-forgot-password',
+    imports: [
+        ReactiveFormsModule
+    ],
+    templateUrl: './forgot-password.component.html',
+    styleUrl: './forgot-password.component.css'
 })
 export class ForgotPasswordComponent {
 

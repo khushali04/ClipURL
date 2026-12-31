@@ -11,11 +11,10 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 
 @Component({
-  selector: 'app-dashboard',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, NavbarComponent, MatIconModule, MatSlideToggleModule],
-  templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.css'
+    selector: 'app-dashboard',
+    imports: [CommonModule, ReactiveFormsModule, NavbarComponent, MatIconModule, MatSlideToggleModule],
+    templateUrl: './dashboard.component.html',
+    styleUrl: './dashboard.component.css'
 })
 export class DashboardComponent {
 

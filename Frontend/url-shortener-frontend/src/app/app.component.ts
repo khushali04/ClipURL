@@ -5,13 +5,12 @@ import { LoadingOverlayComponent } from './shared/components/loading-overlay/loa
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet,
-    LoadingOverlayComponent
-  ],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+    selector: 'app-root',
+    imports: [RouterOutlet,
+        LoadingOverlayComponent
+    ],
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.css'
 })
 export class AppComponent {
   // title = 'url-shortener-frontend';
