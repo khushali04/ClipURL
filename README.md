@@ -16,7 +16,7 @@ A full-stack URL shortener built with Angular, Spring Boot and PostgreSQL.
 
 | Layer | Technology |
 |---|---|
-| Frontend | Angular 18, Angular Material |
+| Frontend | Angular 21, Angular Material |
 | Backend | Java 17, Spring Boot 4.1, Spring Security, Spring Data JPA |
 | Database | PostgreSQL |
 
@@ -29,7 +29,7 @@ A full-stack URL shortener built with Angular, Spring Boot and PostgreSQL.
 ## Prerequisites
 
 - JDK 17 or newer
-- Node.js 20 or 22
+- Node.js 20.19+, 22.12+ or 24+
 - PostgreSQL
 - A Gmail account with an [app password](https://myaccount.google.com/apppasswords), used to send emails
 
